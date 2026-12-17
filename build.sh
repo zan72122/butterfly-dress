@@ -27,6 +27,6 @@ echo '";'
 printf 'const CHERRY_LIGHT="'
 base64 -w0 "$tmp/cherry"
 echo '";'
-cat src/{land,island,orchard,detail,engine,world,meadow,character,flight,gardens,ascent,paradise,sakura,awakening,game}.js
+cat src/{land,island,orchard,detail,engine,world,meadow,character,flight,gardens,ascent,paradise,sakura,awakening,rainbow,corridor,chase,carousel,fairies,unicorn,game}.js
 echo '</script></body></html>'
 } > dist/index.html

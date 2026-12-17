@@ -165,6 +165,7 @@ function highCountry(root){
 function foal(isle,visiting=false){
  const legs=[]
  const root=group(isle,-.28,.064,.03),skull=group(root,-.26,.65,0)
+ isle.userData.skull=skull
  root.rotation.y=.36
  let body=new Batch(),head=new Batch(),tail=new Batch()
  const pearl=0xfff3e6,hair=[0xf14b88,0x9951fa,0x3ec9ff,0xffae69]

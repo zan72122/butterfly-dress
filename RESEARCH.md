@@ -71,3 +71,11 @@
 - [PBRT 第4版の毛髪散乱](https://www.pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair) と前掲の毛束の資料を参照。巻き毛の接線に応じた光沢、密な内側の褐色と疎な先端の金色の差で透過光を近似する。
 - [Met の展覧会解説](https://www.metmuseum.org/ja/exhibitions/sleeping-beauties-reawakening-fashion/visiting-guide) と [同館図録の Dior「Junon」](https://resources.metmuseum.org/resources/metpublications/pdf/In_Style_Celebrating_Fifty_Years_of_The_Costume_Institute_The_Metropolitan_Museum_of_Art_Bulletin_v_45_no_2_Fall_1987.pdf#page=62) の波形の区切りと縁の装飾を参照。薄布の先が揃わないように裁ち、曲がる縁に色を残す。
 - 顔の寸法、髪の曲線、布と蝶の色、着地点は原画と実画面から決めた創作。資料の画像や形状データは使用しない。
+
+## 拡充　風ドレスを「ゲーム」にする
+
+- 今回は Web 調査を行っていない。以下は一般知識と既存資料にもとづく創作。
+- 虹の帯は外側から赤・橙・黄・緑・青・藍・紫の順に置き、主虹の並びに合わせた。帯の太さ、淡い下地、贈り物の星が届くと光る仕組みは創作。
+- うさぎが跳び上がって半ひねりする動き(ビンキー)は、うれしいときの仕草として知られる動作を誇張した。追いかけっこの経路と待つ時の前足の上げ方は創作。
+- ミツバチ妖精は、丸い胴の縞・触角・前後2対の翅という蜂の特徴だけを借りた。顔、ほお、花飾り、光る花粉玉は創作で、虫の細部の写実表現は避けた。
+- ユニコーンは子馬の立体モデルに、ねじれた角と7色の尾を足した。虹の滑り台、花かんむり、空中メリーゴーランドは創作。

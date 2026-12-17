@@ -45,7 +45,7 @@ function wakingGarden(){
  animalRoots[2].traverse(m=>{if(m.material===lit)deer.push(m)})
  const animals=[pony,...animalRoots],home=animalRoots.map(m=>[m.position.clone(),m.scale.clone()])
  const sunHome=sun.position.clone(),aim=sun.target.position.clone(),fillHome=fill.position.clone()
- const shared=[princess,...animalRoots,sparks]
+ const shared=[princess,...animalRoots,sparks,keepsakeRoot]
  const hidden=scene.children.filter(o=>o.visible&&!shared.includes(o)&&!o.isLight&&o!==sun.target)
  let opening=Infinity,approach=-100,arrived=0,bursts=0,last=-100,heading=1,guide=null
  let history=0,petals=0,gathered=0,elapsed=0
@@ -236,7 +236,7 @@ function wakingGarden(){
   dance(t,h,k)
  }
  seed=saved
- return {toggle,update,input,enter,status:()=>({
+ return {toggle,update,input,enter,root,pony,status:()=>({
   blossoms:times.filter(d=>d+.83<=age.value).length,fullBloom:age.value>=times.at(-1)+.83,
   gathered,petals,bursts
  })}

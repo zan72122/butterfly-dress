@@ -179,7 +179,7 @@ function skyPortrait(){
 function takeOff(){
  const saved=seed
  seed=7264
- const shared=[princess,...animalRoots,swarm,distantFlock,sparks]
+ const shared=[princess,...animalRoots,swarm,distantFlock,sparks,keepsakeRoot]
  const hillOnly=scene.children.filter(o=>!shared.includes(o)&&!o.isLight&&o!==sun.target)
  const root=group(scene),gardens=highCountry(root),bank=group(root)
  const cloth=princess.children.filter(o=>o.isMesh).map(m=>{

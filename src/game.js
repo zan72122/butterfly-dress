@@ -3,6 +3,7 @@ function goScene(name){
  if(inGarden(name)){
   if(!inGarden(view)){
    if(above(view))aerial.toggle(false)
+   if(!orchard)settleFriends()
    orchard??=wakingGarden()
    orchard.toggle(true,name)
   }
@@ -14,6 +15,7 @@ function goScene(name){
  if(inGarden(view))orchard.toggle(false)
  if(above(name)!==above(view)){
   if(above(name)){
+   if(!aerial)settleFriends()
    aerial??=takeOff()
    launchAt=max(clock.value,(performance.now()-started)/1000)
    skyPath=[]
@@ -41,6 +43,7 @@ function trace(points,release){
  let len=0
  for(let i=1;i<points.length;i++)len+=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])
  if(inGarden(view)){
+  if(release&&len<.045&&friendTap(end))return
   if(release)orchard.input(points,len,direction)
   return
  }
@@ -51,10 +54,12 @@ function trace(points,release){
    turnOffset-=spin*1.61*exp(-max(0,clock.value-skyWind)*.89)
    skyPath=points;skyWind=clock.value;spin=direction
    turnOffset+=spin*1.61
-   if(release)swirls=min(4,swirls+1)
+   if(release){swirls=min(4,swirls+1);carouselSpin(spin)}
   }else if(release)goScene(view==='sky'?'dress':'wide')
   return
  }
+ corridorTrace(points,release)
+ if(release&&len<.045&&friendTap(end))return
  if(release&&view==='hill'&&dress&&first[1]-end[1]>max(.18,.75*abs(first[0]-end[0]))){
   goScene('sky')
   return
@@ -105,7 +110,7 @@ addEventListener('pointerup',release);addEventListener('pointercancel',release)
 function state(){
  const t=clock.value,o=flowerMat.uniforms.origin.value
  let bloomed=turns?flowers.filter(([x,z,open,r])=>open||(t-spring.value)*1.06-Math.hypot(x-o.x,z-o.y)*.21+r*.34>=1).length:already
- return {fps:+(1000/(frameTime||1000)).toFixed(2),errorCount:errors,bloomed,butterflies:total+smallCount,dress,scene:view,swirls,...orchard?.status()}
+ return {fps:+(1000/(frameTime||1000)).toFixed(2),errorCount:errors,bloomed,butterflies:total+smallCount,dress,scene:view,swirls,...orchard?.status(),...keepsakeStatus()}
 }
 function frame(ms){
  const start=Date.now()
@@ -121,9 +126,10 @@ function frame(ms){
   animatePrincess(t,exp(-(t-wind.value.z)*1.46))
   fly(t)
  }
+ updateKeepsakes(t,dt)
  render()
  watchLoad(start)
  requestAnimationFrame(frame)
 }
-window.__dress={state,goScene,stroke}
+window.__dress={state,goScene,stroke,where}
 frame(started)

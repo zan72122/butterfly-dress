@@ -844,6 +844,7 @@ function fawn(x,z){
   e.put(ear)
  }
  face.put(skull)
+ root.userData.skull=skull
  root.rotation.y=-.39
  return t=>{
   const step=smooth((sin(t*1.7)-.53)*2.2)
